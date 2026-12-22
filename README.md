@@ -1,6 +1,6 @@
 # Majime
 
-Majime is an offline flashcard app for the PSP (PlayStation Portable). It uses FSRS-6 to schedule reviews based on each answer rating. Cards can include images, animated GIFs, audio, and formulas.
+Majime is an offline flashcard app for the PSP (PlayStation Portable). It uses FSRS-6 to schedule reviews based on each answer rating. Cards can include images, animated GIFs, audio, and formulas. Tested on PSP-1000 and PPSSPP.
 
 <p align="center">
   <img src="docs/images/sample.png" width="49%" alt="Front of the first sample card asking which fish looks like drifting seaweed">
@@ -29,7 +29,7 @@ The sample includes [108 English questions across nine topics](assets/sample/car
 
 ## Add decks
 
-Use [majime-import](https://github.com/mitsuaki-41/majime-import) on Linux to convert Anki, CSV, or TSV files. Quit Majime before copying the resulting `.db` files to `PSP/GAME/Majime/db/`.
+Use [majime-import](https://github.com/mitsuaki-41/majime-import) on Linux to convert Anki APKG, CSV, or TSV files. Quit Majime before copying the resulting `.db` files to `PSP/GAME/Majime/db/`.
 
 **Each deck stores its study history.** Back up the entire `db/` folder before replacing any files.
 

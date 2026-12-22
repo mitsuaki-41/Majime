@@ -1,0 +1,11 @@
+background = #F5F5F5
+panel      = #F1C946
+accent     = #C34141
+text       = #2B2B2B
+selected   = #F5F5F5
+
+activity0  = #EBEBEB
+activity1  = #BFBFBF
+activity2  = #949494
+activity3  = #6B6B6B
+activity4  = #404040

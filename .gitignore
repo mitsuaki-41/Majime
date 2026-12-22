@@ -1,0 +1,9 @@
+/build/
+*.o
+*.apkg
+*.db*
+
+.venv/
+__pycache__/
+
+!/assets/sample/Sample.db

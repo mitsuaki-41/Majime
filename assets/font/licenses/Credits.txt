@@ -1,0 +1,26 @@
+Majime
+Copyright (c) 2026 mitsuaki-41. See LICENSE for the MIT license.
+Third-party components retain their own licenses.
+
+This executable uses pthread-embedded under the GNU LGPL 2.1.
+Copyright (C) 2008 Jason Schmidlapp
+Based on Pthreads-win32, Copyright (C) 1998 John E. Bossom
+and Copyright (C) 1999,2005 Pthreads-win32 contributors.
+See pthread-embedded-COPYING.LIB and pthread-embedded-COPYING.vita.
+You may modify the work for your own use and reverse engineer it
+to debug those modifications. See THIRD_PARTY_NOTICES.md for how
+to rebuild the library and relink Majime using relink.tar.xz.
+
+Fonts derived from IBM Plex Sans, JP, KR, SC and TC, and original
+IBM Plex Sans Hebrew, Devanagari and Arabic fonts
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+Copyright 2018 IBM Corp. All rights reserved.
+Copyright 2019 IBM Corp. All rights reserved.
+The fonts, including the converted MJF files, are under SIL OFL 1.1.
+See OFL.txt.
+
+Portions of this software are copyright © 2021 The FreeType Project
+(www.freetype.org). All rights reserved.
+
+Text shaping uses HarfBuzz. Bidirectional layout uses SheenBidi.
+This product includes software developed by Muhammad Tayyab Akram.

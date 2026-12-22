@@ -1,0 +1,47 @@
+TARGET = Majime
+OBJS = main.o ui.o picture.o bitmap.o font.o font_data.o app.o catalog.o theme.o sfx.o deck_list.o diagnostics.o audio.o storage.o store.o answers.o fsrs.o pause.o wrap.o shaping.o SheenBidi.o
+VPATH = ../src/psp:../src/core
+INCDIR = ../src/core $(PSPDEV)/psp/include/harfbuzz $(PSPDEV)/psp/include/freetype2 ../vendor/sheenbidi/Headers ../vendor/sheenbidi/Source
+CFLAGS = -std=gnu11 -O2 -Wall -Wextra -MMD -MP
+LIBS = -lpspgu -lpsppower -lpsprtc -lpspaudio -lsqlite3 -lharfbuzz -lfreetype -lpng -lz -lbz2 -lstdc++ -lm
+# Measure SQLite's native xWrite and record the heap reservation at startup.
+LIBS += -Wl,--wrap=sceIoLseek,--wrap=sceIoWrite,--wrap=sceKernelAllocPartitionMemory
+ASFLAGS = -Wa,-I..
+# Preserve the application inputs before build.mak adds the SDK libraries.
+APP_LIBS := $(LIBS)
+BUILD_PRX = 1
+PSP_LARGE_MEMORY = 0
+MAJIME_VERSION := $(strip $(file <../VERSION))
+VERSION_PARTS := $(subst ., ,$(MAJIME_VERSION))
+PSP_EBOOT_TITLE = Majime
+SFOFLAGS += -s DISC_VERSION=$(MAJIME_VERSION)
+PSP_EBOOT_ICON = ICON0.PNG
+PSPSDK := $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak
+$(PSP_EBOOT): $(PSP_EBOOT_ICON)
+# The XMB loads ICON0 before any application code runs. Keep the source
+# artwork intact and use the same standard PNG format for every release.
+$(PSP_EBOOT_ICON): ../assets/ICON0.PNG ../Makefile.psp
+	ffmpeg -nostdin -v error -y -i $< -frames:v 1 -threads 1 \
+	    -vf "scale=144:80:force_original_aspect_ratio=decrease:flags=lanczos,pad=144:80:(ow-iw)/2:(oh-ih)/2:color=0xf5f5f5,setsar=1" \
+	    -pix_fmt rgb24 -c:v png -f image2pipe - > $@.tmp
+	mv $@.tmp $@
+
+$(PSP_EBOOT_SFO) main.o ui.o: ../VERSION ../Makefile.psp
+main.o: CFLAGS += -DMAJIME_MAJOR=$(word 1,$(VERSION_PARTS)) -DMAJIME_MINOR=$(word 2,$(VERSION_PARTS))
+ui.o: CFLAGS += -DMAJIME_VERSION='"$(MAJIME_VERSION)"'
+font_data.o: ../assets/font/base.mjf ../assets/font/coverage.bin
+PYTHON ?= python3
+UI_ICONS = $(addprefix ../assets/icons/,about.png circle.png cross.png triangle.png vertical.png horizontal.png left.png right.png)
+ui.o: ui_icons.h
+ui_icons.h: ../tools/ui_icons.py $(UI_ICONS)
+	$(PYTHON) $< $(UI_ICONS) > $@.tmp
+	mv $@.tmp $@
+-include $(OBJS:.o=.d)
+
+shaping.o: ../Makefile.psp
+SheenBidi.o: ../vendor/sheenbidi/Source/SheenBidi.c ../Makefile.psp
+	$(CC) $(filter-out -Wall -Wextra,$(CFLAGS)) -DSB_CONFIG_UNITY -DSB_CONFIG_DISABLE_SCRATCH_MEMORY -c $< -o $@
+
+relink-inputs.mk: ../Makefile.psp
+	printf '%s\n' 'OBJS = $(OBJS)' 'LIBS = $(APP_LIBS)' > $@

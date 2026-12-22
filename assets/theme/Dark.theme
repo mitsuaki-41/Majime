@@ -1,0 +1,11 @@
+background = #001122
+panel      = #112233
+accent     = #66FFCC
+text       = #EEFFFF
+selected   = #112233
+
+activity0  = #335566
+activity1  = #008899
+activity2  = #11AAAA
+activity3  = #33CCAA
+activity4  = #66FFCC

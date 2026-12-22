@@ -1,0 +1,13 @@
+; Majime - edit the #RRGGBB colours, then restart Majime.
+background = #110022
+panel      = #332244
+accent     = #FFCC88
+text       = #FFEEFF
+selected   = #221133
+
+; Calendar: no reviews, then four levels from low to high.
+activity0  = #554466
+activity1  = #884477
+activity2  = #CC6688
+activity3  = #FF9988
+activity4  = #FFDD99

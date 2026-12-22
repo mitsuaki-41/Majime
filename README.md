@@ -28,7 +28,7 @@ Imported decks default to [six new cards per day](docs/guide.md#set-the-daily-li
 
 ## Languages
 
-Menus are in English. Majime selects fonts automatically, even when a card mixes languages.
+Menus are in English.
 
 Supported card languages include English, French, German, Portuguese, Spanish, Greek, Russian, Ukrainian, Japanese, Korean, Chinese (Simplified and Traditional), Hindi, Arabic, and Hebrew. Arabic and Hebrew display right to left.
 

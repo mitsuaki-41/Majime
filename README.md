@@ -39,4 +39,4 @@ Choose colors and sound effects independently in **Settings**.
 - [Color themes](docs/guide.md#create-a-color-theme) define ten colors in a `.theme` file, including the activity calendar palette. Select one under **Theme**.
 - [Sound themes](docs/guide.md#create-a-sound-theme) use five WAV files for navigation, showing answers, and saving ratings. Select one under **SFX**.
 
-[Controls and user guide](docs/guide.md#controls) · [Build and test](docs/development.md) · [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[User guide](docs/guide.md#controls) · [Build and test](docs/development.md) · [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

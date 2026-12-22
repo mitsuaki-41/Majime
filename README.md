@@ -14,23 +14,29 @@ Use a homebrew-enabled PSP with a Memory Stick.
 1. Download the Majime ZIP from [Releases](https://github.com/mitsuaki-41/Majime/releases).
 2. Extract it and copy the entire `Majime` folder to `PSP/GAME/` on the Memory Stick.
 3. Launch **Majime** from **Game → Memory Stick** and select **Start → Majime Sample → Study**.
+4. Press ○ to show the answer, choose a rating with ← or →, then press ○ to save.
 
 The sample includes [108 English questions across nine topics](assets/sample/cards.tsv). Press → on **Majime Sample** in the deck list to choose a single topic.
-
-## Controls
-
-| Action | Buttons |
-|---|---|
-| Navigate menus | ↑↓ to select, ○ to open, × to go back |
-| Show the answer | ○ |
-| Rate recall | ←→ to choose **Again**, **Hard**, **Good**, or **Easy**, then ○ to save |
-| Scroll or play audio | ↑↓ to scroll, △ to play |
-| Quit | HOME |
 
 ## Add decks
 
 Use [majime-import](https://github.com/mitsuaki-41/majime-import) on Linux to convert Anki APKG, CSV, or TSV files. Quit Majime before copying the resulting `.db` files to `PSP/GAME/Majime/db/`.
 
+Imported decks default to [six new cards per day](docs/guide.md#set-the-daily-limit-and-card-order). A new study day begins at 4 a.m. by the PSP clock.
+
 **Each deck stores its study history.** Back up the entire `db/` folder before replacing any files.
 
-[User guide](docs/guide.md) · [Build and test](docs/development.md) · [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+## Languages
+
+Menus are in English. Majime selects fonts automatically, even when a card mixes languages.
+
+Supported card languages include English, French, German, Portuguese, Spanish, Greek, Russian, Ukrainian, Japanese, Korean, Chinese (Simplified and Traditional), Hindi, Arabic, and Hebrew. Arabic and Hebrew display right to left.
+
+## Custom themes
+
+Choose colors and sound effects independently in **Settings**.
+
+- [Color themes](docs/guide.md#create-a-color-theme) define ten colors in a `.theme` file, including the activity calendar palette. Select one under **Theme**.
+- [Sound themes](docs/guide.md#create-a-sound-theme) use five WAV files for navigation, showing answers, and saving ratings. Select one under **SFX**.
+
+[Controls and user guide](docs/guide.md#controls) · [Build and test](docs/development.md) · [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

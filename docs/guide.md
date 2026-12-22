@@ -1,10 +1,22 @@
 # Majime user guide
 
-[Try your first card](../README.md) · [Convert your own decks](https://github.com/mitsuaki-41/majime-import) · [Changelog](../CHANGELOG.md)
+[Try the sample deck](../README.md#start-studying) · [Convert decks](https://github.com/mitsuaki-41/majime-import) · [Changelog](../CHANGELOG.md)
+
+## Controls
+
+| Action | Buttons |
+|---|---|
+| Navigate menus | ↑↓ to select, ○ to open, × to go back |
+| Show the answer | ○ |
+| Rate recall | ←→ to choose **Again**, **Hard**, **Good**, or **Easy**, then ○ to save |
+| Scroll through a card | ↑↓ |
+| Play audio | △ |
+| Leave a study session | × on the answer returns to the question. × on the question opens deck details. |
+| Quit Majime | HOME |
 
 ## Choose a deck
 
-Select **Start** to open the list. Move with ↑↓ and press ○ for deck details. Press → to expand a parent marked `+`. Press ← to collapse it or return from a child to its parent. When you press × to return to the list, Majime remembers the selection and which decks were open.
+Select **Start** to open the list. Press → to expand a parent marked `+`. Press ← to collapse it or return from a child to its parent. Press ○ for deck details, then select **Study**. Majime remembers the selection and expanded decks when returning to the list.
 
 ![Deck list with Scientific Discoveries 2026 expanded](images/decks.png)
 
@@ -16,7 +28,9 @@ Each row counts the cards available if you start from that deck. If a parent all
 | Learn | Learning and relearning cards available now or within 20 minutes |
 | Due | Review cards whose due time has arrived |
 
-The current card stays in the count until you save its rating. If you see `No cards due now`, check the daily limit and the next review time. When `Done.` appears, press ○ to return to deck details.
+The study screen shows these counts in the same order. For example, `108 + 0 + 0` on the first sample card means 108 new cards, no learning cards, and no reviews due. The current card stays in the count until its rating is saved.
+
+If `No cards due now` appears, check the daily limit and the next review time. When `Done.` appears, press ○ to return to deck details.
 
 ## Set the daily limit and card order
 

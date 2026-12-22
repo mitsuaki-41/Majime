@@ -29,7 +29,7 @@ The sample includes [108 English questions across nine topics](assets/sample/car
 
 ## Add decks
 
-Use [majime-import](https://github.com/mitsuaki-41/majime-import) on Linux to convert Anki, CSV, or TSV files. Quit Majime before copying the resulting `.db` files to `PSP/GAME/Majime/db/`.
+Use [majime-import](https://github.com/mitsuaki-41/majime-import) on Linux to convert Anki APKG, CSV, or TSV files. Quit Majime before copying the resulting `.db` files to `PSP/GAME/Majime/db/`.
 
 **Each deck stores its study history.** Back up the entire `db/` folder before replacing any files.
 

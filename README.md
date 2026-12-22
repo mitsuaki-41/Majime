@@ -1,6 +1,6 @@
 # Majime
 
-Majime is an offline flashcard app for the PSP-1000. It uses FSRS-6 to schedule reviews based on each answer rating. Cards can include images, animated GIFs, audio, and formulas.
+Majime is an offline flashcard app for the PSP (PlayStation Portable). It uses FSRS-6 to schedule reviews based on each answer rating. Cards can include images, animated GIFs, audio, and formulas.
 
 <p align="center">
   <img src="docs/images/sample.png" width="49%" alt="Front of the first sample card asking which fish looks like drifting seaweed">

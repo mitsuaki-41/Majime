@@ -2,6 +2,10 @@
 
 These notes cover the main changes for users, based on each release and its bundled README. To get started, see the [README](README.md).
 
+## v0.1.57
+
+- The study screen now labels the ○ button `Show` on the question side. Press ○ again to save the rating.
+
 ## v0.1.56
 
 - The XMB source icon is now 144 × 80 px. It needs no padding and looks identical to the icon in v0.1.55.

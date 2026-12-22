@@ -75,7 +75,7 @@ Majime supports up to 17 external themes including the bundled ones. Names are c
 
 Copy `sfx-theme/Chemical/` alongside the original, rename it to something like `MySound`, and replace the WAV files below. Restart and choose the folder under **Settings → SFX**.
 
-| Move | Confirm | Back | Reveal answer | Save rating |
+| Move | Confirm | Back | Show answer | Save rating |
 |---|---|---|---|---|
 | `move.wav` | `open.wav` | `back.wav` | `flip.wav` | `saved.wav` |
 

@@ -543,7 +543,7 @@ static void footer(int card_scrollable)
         x = nav_item(x, &icon_horizontal, app.logs ? "Page" : settings ? "Change" : "Rate");
     }
     if (!app.logs && !settings && !confirm)
-        x = nav_item(x, &icon_circle, card ? (app.side ? "Save" : "Reveal") : "Open");
+        x = nav_item(x, &icon_circle, card ? (app.side ? "Save" : "Show") : "Open");
     if (!app.logs && !confirm && app.scene != HOME)
         x = nav_item(x, &icon_cross, "Back");
     if (!app.logs && card && app.card.audio[app.side])

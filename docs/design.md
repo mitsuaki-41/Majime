@@ -41,7 +41,7 @@ The reference repeats K L M N H K I at intervals of about 100 ms. Spacing betwee
 | Move | G I | 206 ms |
 | Confirm | K I | 206 ms |
 | Back | I | 103 ms |
-| Reveal answer | C I | 206 ms |
+| Show answer | C I | 206 ms |
 | Save rating | N H K I | 412 ms |
 
 ## Data flow
@@ -157,7 +157,7 @@ MJG1 and still images use RGBA4444 (160 KiB). All formats share 256 KiB of RAM. 
 
 `src/psp/app.c` holds screen state. `src/psp/ui.c` shows Majime and any notification in the shared header. Deck details and study screens show the remaining New, Learn, and Due counts on the right. Count centers are at x = 349, 393, and 437. The `+` separators at x = 371 and 415 use the normal `text` color. The trailing `+` in `999+` uses the same accent as its digits. The current card counts until its rating is saved.
 
-When revealing the answer or resuming, Majime calculates the intervals on the rating buttons with the same `schedule` function used for saving. The Latin zero glyph sets the baseline. The study screen centers the combined height of visible text lines and images. Standard card text advances 16 px per line. Text-only cards fit up to 12 lines on the front and 10 on the back. Ordinary long text wraps at UTF-8 character boundaries. Only the visible side is indexed, so line numbers always refer to that side. If an older database repeats the front at the start of the back, Majime omits the duplicate.
+When showing the answer or resuming, Majime calculates the intervals on the rating buttons with the same `schedule` function used for saving. The Latin zero glyph sets the baseline. The study screen centers the combined height of visible text lines and images. Standard card text advances 16 px per line. Text-only cards fit up to 12 lines on the front and 10 on the back. Ordinary long text wraps at UTF-8 character boundaries. Only the visible side is indexed, so line numbers always refer to that side. If an older database repeats the front at the start of the back, Majime omits the duplicate.
 
 Both UI and card text use IBM Plex Sans Medium (500) at 13 px without per-font scaling. All 16 × 16 cells share a baseline 12 px from the top. The GU maps T8 coverage to 256 alpha levels and draws at native size in the theme color. Within a frame the palette is uploaded again only when switching between GIFs and text.
 

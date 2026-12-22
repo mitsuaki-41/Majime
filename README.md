@@ -22,7 +22,7 @@ The sample includes [108 English questions across nine topics](assets/sample/car
 | Action | Buttons |
 |---|---|
 | Navigate menus | ↑↓ to select, ○ to open, × to go back |
-| Reveal an answer | ○ |
+| Show the answer | ○ |
 | Rate recall | ←→ to choose **Again**, **Hard**, **Good**, or **Easy**, then ○ to save |
 | Scroll or play audio | ↑↓ to scroll, △ to play |
 | Quit | HOME |

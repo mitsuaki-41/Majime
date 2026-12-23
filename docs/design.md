@@ -157,7 +157,7 @@ MJG1 and still images use RGBA4444 (160 KiB). All formats share 256 KiB of RAM. 
 
 `src/psp/app.c` holds screen state. `src/psp/ui.c` shows Majime and any notification in the shared header. Deck details and study screens show the remaining New, Learn, and Due counts on the right. Count centers are at x = 349, 393, and 437. The `+` separators at x = 371 and 415 use the normal `text` color. The trailing `+` in `999+` uses the same accent as its digits. The current card counts until its rating is saved.
 
-When showing the answer or resuming, Majime calculates the intervals on the rating buttons with the same `schedule` function used for saving. The Latin zero glyph sets the baseline. The study screen centers the combined height of visible text lines and images. Standard card text advances 16 px per line. Text-only cards fit up to 12 lines on the front and 10 on the back. Ordinary long text wraps at UTF-8 character boundaries. Only the visible side is indexed, so line numbers always refer to that side. If an older database repeats the front at the start of the back, Majime omits the duplicate.
+When showing the answer or resuming, Majime calculates the intervals on the rating buttons with the same `schedule` function used for saving. The Latin zero glyph sets the baseline. The study screen centers all visible rows, including their margins. Images and animated GIFs occupy 166 px each, with 3 px above and below the 160 px frame. Standard card text advances 16 px per line. Text-only cards fit up to 12 lines on the front and 10 on the back. Ordinary long text wraps at UTF-8 character boundaries. Only the visible side is indexed, so line numbers always refer to that side. If an older database repeats the front at the start of the back, Majime omits the duplicate.
 
 Both UI and card text use IBM Plex Sans Medium (500) at 13 px without per-font scaling. All 16 × 16 cells share a baseline 12 px from the top. The GU maps T8 coverage to 256 alpha levels and draws at native size in the theme color. Within a frame the palette is uploaded again only when switching between GIFs and text.
 
@@ -185,7 +185,7 @@ Power callbacks set flags only. The main loop stops audio and releases the datab
 
 majime-import renders formulas as alpha masks up to 428 × 148 pixels, one byte per pixel, stored as `math8` in `media`. A separate line in the card text holds control byte `0x1E`, media ID, width, and height. Images and GIFs use `0x1F`.
 
-The PSP leaves 4 px above and below each formula and includes the line height in scroll calculations. Visible formulas stack from the top of a single 512 × 256 T8 texture (128 KiB) and share the font palette. Changing the card side or first visible line reloads them. GIF updates alone reuse the existing formula data.
+The PSP leaves 3 px above and below each formula and includes these margins in scroll calculations. Visible formulas stack from the top of a single 512 × 256 T8 texture (128 KiB) and share the font palette. Changing the card side or first visible line reloads them. GIF updates alone reuse the existing formula data.
 
 ## Right-to-left text and combining marks
 

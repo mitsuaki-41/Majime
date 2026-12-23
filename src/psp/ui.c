@@ -43,18 +43,19 @@ enum {
     BAR_HEIGHT = 32, HEADER_CENTER = BAR_HEIGHT / 2,
     HEADER_LEFT = 18, HEADER_RIGHT = 480 - HEADER_LEFT, NOTICE_X = 120,
     FOOTER_TOP = 272 - BAR_HEIGHT, FOOTER_CENTER = FOOTER_TOP + BAR_HEIGHT / 2,
-    GAP = 5, FORMULA_MARGIN = 4, ROW_HEIGHT = 26, STEP = ROW_HEIGHT + GAP,
+    GAP = 5, MEDIA_MARGIN = 3, ROW_HEIGHT = 26, STEP = ROW_HEIGHT + GAP,
     MAIN_HEIGHT = FOOTER_TOP - BAR_HEIGHT,
     LIST_HEIGHT = DECK_ROWS * STEP - GAP,
     LIST_TOP = BAR_HEIGHT + (MAIN_HEIGHT - LIST_HEIGHT) / 2,
     LIST_BOTTOM = LIST_TOP + LIST_HEIGHT, DECK_INDENT = 18,
     DETAIL_TOP = LIST_BOTTOM - (ACTION_COUNT * STEP - GAP),
     RATING_TOP = FOOTER_TOP - GAP - ROW_HEIGHT,
-    CARD_LINE_HEIGHT = 16, IMAGE_HEIGHT = 160, LOG_HEIGHT = 15
+    CARD_LINE_HEIGHT = 16, IMAGE_HEIGHT = 160, LOG_HEIGHT = 15,
+    IMAGE_ROW_HEIGHT = IMAGE_HEIGHT + 2 * MEDIA_MARGIN
 };
 
-_Static_assert(RATING_TOP - BAR_HEIGHT - 2 * GAP >= IMAGE_HEIGHT,
-               "An answer must fit a full image above the rating buttons");
+_Static_assert(RATING_TOP - BAR_HEIGHT - 2 * GAP >= IMAGE_ROW_HEIGHT,
+               "An answer must fit a full image and its margins above the rating buttons");
 
 static void centered(int x, int y, unsigned color, const char *text)
 {
@@ -415,9 +416,9 @@ static int row_height(int index)
 {
     if (*line_at(index) == 30) {
         int id, w, h;
-        return formula_size(line_at(index), &id, &w, &h) ? h + 2 * FORMULA_MARGIN : CARD_LINE_HEIGHT;
+        return formula_size(line_at(index), &id, &w, &h) ? h + 2 * MEDIA_MARGIN : CARD_LINE_HEIGHT;
     }
-    return *line_at(index) == 31 ? IMAGE_HEIGHT : is_shaped(index) ? 24 : CARD_LINE_HEIGHT;
+    return *line_at(index) == 31 ? IMAGE_ROW_HEIGHT : is_shaped(index) ? 24 : CARD_LINE_HEIGHT;
 }
 
 static int study(void)
@@ -453,7 +454,7 @@ static int study(void)
             int id, width, height;
             if (formula_size(s, &id, &width, &height) && math_offset + height <= 256 &&
                 (math_top == app.scroll || read_formula(id, width, height, math_offset))) {
-                bitmap_formula(math_page, math_offset, y + FORMULA_MARGIN, width, height, p.text);
+                bitmap_formula(math_page, math_offset, y + MEDIA_MARGIN, width, height, p.text);
                 math_offset += height;
             } else {
                 label(20, y + h / 2, p.text, "[Formula unavailable]");
@@ -461,7 +462,7 @@ static int study(void)
             }
         } else if (*s == 31) {
             picture_visible = 1;
-            picture(atoi(s + 1), y);
+            picture(atoi(s + 1), y + MEDIA_MARGIN);
         } else {
             size_t len = offsets[i + 1] - offsets[i];
             while (len && (s[len - 1] == '\n' || s[len - 1] == ' ' || s[len - 1] == '\t'))

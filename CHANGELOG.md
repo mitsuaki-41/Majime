@@ -2,6 +2,10 @@
 
 These notes cover the main changes for users, based on each release and its bundled README. To get started, see the [README](README.md).
 
+## v0.1.58
+
+- Cards now leave 3 px above and below images, animated GIFs, and formulas.
+
 ## v0.1.57
 
 - The study screen now labels the ○ button `Show` on the question side. Press ○ again to save the rating.

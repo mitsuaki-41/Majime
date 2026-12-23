@@ -30,7 +30,7 @@ Imported decks default to [six new cards per day](docs/guide.md#set-the-daily-li
 
 Menus are in English.
 
-Supported card languages include English, French, German, Portuguese, Spanish, Greek, Russian, Ukrainian, Japanese, Korean, Chinese (Simplified and Traditional), Hindi, Arabic, and Hebrew. Arabic and Hebrew display right to left.
+Supported card languages include English, French, German, Portuguese, Spanish, Greek, Russian, Ukrainian, Japanese, Korean, Chinese (Simplified and Traditional), Hindi, Arabic, and Hebrew.
 
 ## Custom themes
 

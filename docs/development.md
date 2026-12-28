@@ -51,7 +51,7 @@ Replace `assets/ICON0.PNG` and run `make psp` to generate a 144 × 80 px, 24-bit
 
 The About logo comes from `assets/icons/about.png`. Use a transparent PNG up to 448 × 124 px. Majime draws it at native size, centered above the version. Use `#2B2B2B` for the outline, `#F5F5F5` for the circles, `#4481C2` for the area that tracks the theme accent, and `#F1C946` for the highlight. Keep the outline between different fills so the build can map antialiased edges to the correct colors. Dark panels swap the outline and circle colors and change the highlight to `#C34141`.
 
-Footer icons live in `assets/icons/` as `circle.png`, `cross.png`, `triangle.png`, `vertical.png`, `horizontal.png`, `left.png`, and `right.png`. Use transparent PNGs up to 13 px on each side. The build preserves alpha and the renderer applies the theme accent color.
+Footer icons live in `assets/icons/` as `circle.png`, `cross.png`, `square.png`, `triangle.png`, `vertical.png`, `horizontal.png`, `left.png`, and `right.png`. Use transparent PNGs up to 13 px on each side. The build preserves alpha and the renderer applies the theme accent color.
 
 `make sfx-files` converts WAVs in `assets/sfx/` into distribution files in `build/sfx-theme/`. It matches each action's K-weighted energy to the corresponding Chemical clip and limits peaks to 90% of full scale. `make sfx-preview` creates a WAV in `build/sfx/` for each theme with its actions played in sequence.
 
@@ -78,7 +78,7 @@ python3 tests/check_display.py start.png settings-selected.png back.png --date 2
 python3 tests/check_display.py --help
 ```
 
-Add `--decks single.png full.png` for the deck list, `--debug off.png on.png` for the debug switch, `--logs logs.png` for a log with at least 12 entries, `--shuffle off.png on.png` for randomization, or `--pause active.png paused.png` for pause. For consecutive frames, follow the [input sequence](../tests/check_transitions.py) and run `python3 tests/check_transitions.py build/console/gl` on numbered PPM files.
+Add `--decks single.png full.png` for the deck list, `--debug off.png on.png` for the debug switch, `--logs logs.png` for a log with at least 12 entries, `--shuffle off.png on.png` for randomization, or `--pause active.png paused.png` for an expanded parent selected in the deck list before and after pressing □. For consecutive frames, follow the [input sequence](../tests/check_transitions.py) and run `python3 tests/check_transitions.py build/console/gl` on numbered PPM files.
 
 Turn on **Settings → Debug mode** and press SELECT to see measurements. CPU and GU are estimates. RAM free combines unallocated memory with unused heap space. Disk(mem0) is Memory Stick usage. GIF Inflate measures decompression time per frame, excluding reads and rendering.
 

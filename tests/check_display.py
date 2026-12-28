@@ -188,11 +188,11 @@ def check_detail(path, row, direction):
 
     dy = 0 if rgb.getpixel((100, 240)) == accent else -1
     check_count_header(rgb, path)
-    name = rgb.crop((28, 62 + dy, 452, 78 + dy))
+    name = rgb.crop((28, 78 + dy, 452, 94 + dy))
     assert name.getchannel("G").getextrema()[1] > 130, (path, "missing deck name")
     assert accent not in rgb.crop((28, 40 + dy, 452, 100 + dy)).getdata(), (path, "duplicate counts")
-    check_rows(rgb, path, 280, ROW_TOPS[2:], row, start=ROW_TOPS[2])
-    top = ROW_TOPS[row + 2] + dy
+    check_rows(rgb, path, 280, ROW_TOPS[3:], row, start=ROW_TOPS[2])
+    top = ROW_TOPS[row + 3] + dy
     title = rgb.crop((28, top, 315, top + ROW_HEIGHT))
     value = rgb.crop((329, top, 452, top + ROW_HEIGHT))
     assert value.getchannel("G").getextrema()[0] < 100, (path, "missing On/Off")
@@ -205,6 +205,17 @@ def check_toggle(paths, row, enable, disable):
     on_title, on_value = check_detail(on, row, disable)
     assert off_title == on_title, (paths, "setting name changed")
     assert off_value != on_value, (paths, "setting value did not change")
+
+
+def check_pause(paths):
+    """The expanded parent has the longest footer, especially with debug enabled."""
+    for path, back in zip(paths, (289, 306)):
+        with Image.open(path) as frame:
+            rgb = frame.convert("RGB")
+        check_icon(rgb, "circle", 157)
+        check_icon(rgb, "square", 222)
+        check_icon(rgb, "cross", back)
+        assert len(rgb.crop((358, 245, 372, 268)).getcolors()) == 1, (path, "SELECT gap")
 
 
 def check_pause_notice(paths):
@@ -245,7 +256,8 @@ def check_count_header(rgb, path, maximum=False):
 def check_truecolor(path):
     """Check the #4481C2 Study button in the Majime theme."""
     with Image.open(path) as frame:
-        fill = frame.convert("RGB").crop((220, 112, 228, 120))
+        top = ROW_TOPS[3] + 5
+        fill = frame.convert("RGB").crop((220, top, 228, top + 8))
     assert fill.getcolors() == [(64, (68, 129, 194))], (path, "accent must be solid #4481C2")
 
 
@@ -351,7 +363,7 @@ if __name__ == "__main__":
     parser.add_argument("--shuffle", nargs=2, type=Path, metavar=("OFF", "ON"),
                         help="Deck details with Randomize card order selected in both states")
     parser.add_argument("--pause", nargs=2, type=Path, metavar=("ACTIVE", "PAUSED"),
-                        help="Deck details with the pause row selected before and after pausing")
+                        help="Deck list with an expanded parent selected before and after pressing Square")
     parser.add_argument("--pause-notice", nargs=2, type=Path, metavar=("VISIBLE", "HIDDEN"),
                         help="Blinking warning after trying to pause a parent with a paused child")
     parser.add_argument("--truecolor", type=Path, help="Majime theme deck details with Study selected")
@@ -377,7 +389,7 @@ if __name__ == "__main__":
     if args.shuffle:
         check_toggle(args.shuffle, 2, "right", "left")
     if args.pause:
-        check_toggle(args.pause, 3, "left", "right")
+        check_pause(args.pause)
     if args.pause_notice:
         check_pause_notice(args.pause_notice)
     if args.truecolor:

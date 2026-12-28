@@ -7,6 +7,7 @@
 | Action | Buttons |
 |---|---|
 | Navigate menus | ↑↓ to select, ○ to open, × to go back |
+| Pause or resume the selected deck | □ in the deck list |
 | Show the answer | ○ |
 | Rate recall | ←→ to choose **Again**, **Hard**, **Good**, or **Easy**, then ○ to save |
 | Scroll through a card | ↑↓ |
@@ -47,7 +48,7 @@ For **Randomize card order**, press → for On or ← for Off. Starting from a p
 
 ## Pause and resume
 
-On **Pause**, press ← to pause or → to resume. Selecting Study while paused makes `Paused` blink. If you paused a parent, resume it from the parent. The message `Unpause a parent deck` tells you to go back up the tree.
+In the deck list, select a deck and press □ to pause it. Press □ again to resume. The footer shows **Pause** or **Unpause**. The pause badge shows the number of study days since the pause. Selecting Study while paused makes `Paused` blink. If you paused a parent, resume it from the parent. The message `Unpause a parent deck` tells you to go back up the tree.
 
 Resuming on the same study day leaves due times unchanged. If the pause crosses 4 a.m., Majime postpones reviews by the number of study days that passed. It shifts learning and relearning by the actual duration of the pause. If you pause with five minutes left and resume the next day, the card is due five minutes after you resume. It may appear sooner if it qualifies for early study.
 

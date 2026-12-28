@@ -24,7 +24,7 @@ typedef struct {
     int size, cursor, top, has_branches, fonts;
 } DeckList;
 
-enum Action { START_STUDY, NEW_LIMIT, RANDOMIZE, PAUSE_DECK, ACTION_COUNT };
+enum Action { START_STUDY, NEW_LIMIT, RANDOMIZE, ACTION_COUNT };
 enum Setting { RETENTION, THEME, SFX, DEBUG_MODE, ABOUT_ITEM, SETTING_COUNT };
 enum Sound { MOVE, OPEN, BACK, FLIP, SAVED, SOUND_COUNT };
 enum { SFX_OFF, SFX_NAME = 16 };

@@ -2,6 +2,10 @@
 
 These notes cover the main changes for users, based on each release and its bundled README. To get started, see the [README](README.md).
 
+## v0.1.65
+
+- Press □ in the deck list to pause or resume the selected deck. The footer shows the available action. Deck details now show the pause badge beside the name and contain only Study, New cards / day, and Randomize card order.
+
 ## v0.1.64
 
 - Play original MP3 clips and ordered audio lists from majime-import v0.1.7. Existing PCM decks still work. Shared clips play without storing separate copies for each card or combination.

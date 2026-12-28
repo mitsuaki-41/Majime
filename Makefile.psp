@@ -32,7 +32,7 @@ main.o: CFLAGS += -DMAJIME_MAJOR=$(word 1,$(VERSION_PARTS)) -DMAJIME_MINOR=$(wor
 ui.o: CFLAGS += -DMAJIME_VERSION='"$(MAJIME_VERSION)"'
 font_data.o: ../assets/font/base.mjf ../assets/font/coverage.bin
 PYTHON ?= python3
-UI_ICONS = $(addprefix ../assets/icons/,about.png circle.png cross.png triangle.png vertical.png horizontal.png left.png right.png)
+UI_ICONS = $(addprefix ../assets/icons/,about.png circle.png cross.png square.png triangle.png vertical.png horizontal.png left.png right.png)
 ui.o: ui_icons.h
 ui_icons.h: ../tools/ui_icons.py $(UI_ICONS)
 	$(PYTHON) $< $(UI_ICONS) > $@.tmp

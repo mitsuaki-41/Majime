@@ -265,17 +265,15 @@ static void change_shuffle(Deck *d, int enabled)
     }
 }
 
-static void change_pause(Deck *d, int pause)
+static void toggle_pause(const Deck *d)
 {
-    if (pause == !!d->owner)
-        return;
     if (d->owner && d->owner != d->id) {
         blink_notice("Unpause a parent deck");
         return;
     }
     if (!open_selected())
         return;
-    int changed = set_pause(&app.store, d->id, pause, app.now);
+    int changed = set_pause(&app.store, d->id, !d->owner, app.now);
     store_close(&app.store);
     refresh();
     if (changed)
@@ -482,7 +480,10 @@ void input(unsigned keys)
         app.marquee_next = 0;
         if (app.index >= 0 && ok) {
             app.scene = DETAIL;
-            app.action = app.decks[app.index].owner ? PAUSE_DECK : START_STUDY;
+            app.action = START_STUDY;
+        } else if (app.index >= 0 && (keys & PSP_CTRL_SQUARE)) {
+            toggle_pause(&app.decks[app.index]);
+            return;
         } else {
             if (deck_list_move(dx, dy))
                 effect(MOVE);
@@ -493,9 +494,7 @@ void input(unsigned keys)
         if (dy)
             app.action = (app.action + dy + ACTION_COUNT) % ACTION_COUNT;
         if (app.action != START_STUDY) {
-            if (dx && app.action == PAUSE_DECK)
-                change_pause(&app.decks[app.index], dx < 0);
-            else if (dx && app.action == RANDOMIZE)
+            if (dx && app.action == RANDOMIZE)
                 change_shuffle(&app.decks[app.index], dx > 0);
             else if (dx)
                 change_limit(&app.decks[app.index], dx);

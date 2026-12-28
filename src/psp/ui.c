@@ -124,13 +124,12 @@ static void scrollbar(int top, int height, int position, int last, int visible)
 
 static uint64_t frame_time, marquee_start;
 
-static void deck_name(const Deck *deck, int x, int y, int right,
-                      unsigned color, int show_pause)
+static void deck_name(const Deck *deck, int x, int y, int right, unsigned color)
 {
     int rtl;
     int width = text_measure(deck->name, &rtl);
     int center = y + ROW_HEIGHT / 2;
-    if (show_pause && deck->owner) {
+    if (deck->owner) {
         int days = app.day - study_day(deck->paused);
         char text[16];
         snprintf(text, sizeof(text), "%dd", days > 0 ? days : 0);
@@ -205,7 +204,7 @@ static int decks(void)
         if (d->counts.fresh || d->counts.learning || d->counts.due)
             accent_dot(row_left - 8, y + ROW_HEIGHT / 2);
         pill(row_left, y, 464 - row_left, ROW_HEIGHT, selected ? p.accent : p.panel);
-        deck_name(d, x, y, right, color, 1);
+        deck_name(d, x, y, right, color);
         if (d->branch) {
             unsigned mark = selected ? p.selected : p.accent;
             int cx = x - 13, cy = y + ROW_HEIGHT / 2;
@@ -225,7 +224,7 @@ static void detail(void)
 {
     const Deck *d = &app.decks[app.index];
     int title = (BAR_HEIGHT + DETAIL_TOP) / 2;
-    deck_name(d, 28, title - ROW_HEIGHT / 2, 452, p.text, 0);
+    deck_name(d, 28, title - ROW_HEIGHT / 2, 452, p.text);
     char value[16];
 
     row(DETAIL_TOP + START_STUDY * STEP, app.action == START_STUDY, "Study", NULL, 460);
@@ -233,8 +232,6 @@ static void detail(void)
     row(DETAIL_TOP + NEW_LIMIT * STEP, app.action == NEW_LIMIT, "New cards / day", value, 324);
     row(DETAIL_TOP + RANDOMIZE * STEP, app.action == RANDOMIZE,
         "Randomize card order", d->shuffle ? "On" : "Off", 324);
-    row(DETAIL_TOP + PAUSE_DECK * STEP, app.action == PAUSE_DECK,
-        "Pause", d->owner ? "On" : "Off", 324);
 }
 
 static void options(void)
@@ -537,14 +534,13 @@ static void footer(int card_scrollable)
     } else if (!app.logs && app.scene == DETAIL && app.action == RANDOMIZE) {
         int on = app.decks[app.index].shuffle;
         x = nav_item(x, on ? &icon_left : &icon_right, on ? "Sequential" : "Randomize");
-    } else if (!app.logs && app.scene == DETAIL && app.action == PAUSE_DECK) {
-        int paused = app.decks[app.index].owner != 0;
-        x = nav_item(x, paused ? &icon_right : &icon_left, paused ? "Unpause" : "Pause");
     } else if (app.logs || settings || (card && app.side)) {
         x = nav_item(x, &icon_horizontal, app.logs ? "Page" : settings ? "Change" : "Rate");
     }
     if (!app.logs && !settings && !confirm)
         x = nav_item(x, &icon_circle, card ? (app.side ? "Save" : "Show") : "Open");
+    if (deck)
+        x = nav_item(x, &icon_square, deck->owner ? "Unpause" : "Pause");
     if (!app.logs && !confirm && app.scene != HOME)
         x = nav_item(x, &icon_cross, "Back");
     if (!app.logs && card && app.card.audio[app.side])

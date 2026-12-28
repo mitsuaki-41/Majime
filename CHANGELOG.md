@@ -2,6 +2,31 @@
 
 These notes cover the main changes for users, based on each release and its bundled README. To get started, see the [README](README.md).
 
+## v0.1.64
+
+- Play original MP3 clips and ordered audio lists from majime-import v0.1.7. Existing PCM decks still work. Shared clips play without storing separate copies for each card or combination.
+
+## v0.1.63
+
+- Reduced the 32 glyphs in `font/extra.mjf` from 15 px to 13 px to match card text. Formula sizes are unchanged.
+
+## v0.1.62
+
+- Added 32 phonetic and mathematical symbols, punctuation marks, and checkboxes from STIX Two Math in `font/extra.mjf`.
+- Updated the 26 formulas in the sample deck to STIX Two Math. Existing decks keep their original formula images.
+
+## v0.1.61
+
+- The embedded `‟` (U+201F) has a hand-drawn bitmap with clearer rightward strokes at PSP resolution.
+
+## v0.1.60
+
+- The embedded font now includes `‟` (U+201F). Cards show the original character in every context without changing the deck.
+
+## v0.1.59
+
+- Cards display the unsupported quote `‟` as `’` between English letters and as `“` elsewhere. Existing decks need no conversion.
+
 ## v0.1.58
 
 - Cards now leave 3 px above and below images, animated GIFs, and formulas.

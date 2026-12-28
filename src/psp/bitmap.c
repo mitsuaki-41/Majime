@@ -33,6 +33,7 @@ static const Face *const base = (const Face *)font_base;
 static Pack packs[] = {
     { .path = ROOT "font/jp.mjf" }, { .path = ROOT "font/kr.mjf" },
     { .path = ROOT "font/sc.mjf" }, { .path = ROOT "font/tc.mjf" },
+    { .path = ROOT "font/extra.mjf" },
 };
 enum { TILE_BYTES = 256, PACKS = sizeof(packs) / sizeof(*packs) };
 static int loaded;

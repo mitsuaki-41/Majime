@@ -20,7 +20,7 @@ The sample includes [108 English questions across nine topics](assets/sample/car
 
 ## Add decks
 
-Use [majime-import](https://github.com/mitsuaki-41/majime-import) on Linux to convert Anki APKG, CSV, or TSV files. Quit Majime before copying the resulting `.db` files to `PSP/GAME/Majime/db/`.
+Use [majime-import](https://github.com/mitsuaki-41/majime-import) on Linux to convert Anki APKG, plain text (`.txt`), CSV, or TSV files. Quit Majime before copying the resulting `.db` files to `PSP/GAME/Majime/db/`.
 
 Imported decks default to [six new cards per day](docs/guide.md#set-the-daily-limit-and-card-order). A new study day begins at 4 a.m. by the PSP clock.
 

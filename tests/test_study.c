@@ -620,7 +620,10 @@ int main(int argc, char **argv)
     parent_shuffle_test(&s, &c, now);
     sql(&s, "PRAGMA user_version=3");
     store_close(&s);
+    assert(store_open(&s, argv[1]));
+    sql(&s, "PRAGMA user_version=4");
+    store_close(&s);
     assert(!store_open(&s, argv[1]));
-    assert(strstr(s.error, "version 3"));
+    assert(strstr(s.error, "version 4"));
     return 0;
 }

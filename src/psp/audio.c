@@ -1,4 +1,5 @@
 #include "app.h"
+#include "recording.h"
 #include <pspaudio.h>
 #include <pspkernel.h>
 #include <stdio.h>
@@ -6,8 +7,8 @@
 
 enum { SAMPLES = 2048 };
 static short pcm[2][SAMPLES * 2] __attribute__((aligned(64)));
-static sqlite3_blob *stream;
-static int channel = -1, offset, buffer;
+static enum { IDLE, STARTING, PLAYING, DRAINING } speech;
+static int channel = -1, buffer;
 
 // One resident theme. PSP audio requires 64-frame padding and cache alignment.
 enum { SFX_FRAMES = 44100 / 2 };
@@ -79,7 +80,7 @@ static int load_effect(const char *folder, const char *name, short *out)
 void audio_load_effects(const char *folder, const char *fallback)
 {
     static const char *const names[SOUND_COUNT] = {"move", "open", "back", "flip", "saved"};
-    if (!stream)
+    if (speech == IDLE)
         audio_stop();
     memset(lengths, 0, sizeof(lengths));
     if (!folder)
@@ -100,10 +101,8 @@ static void warning(const char *action, int code)
 
 void audio_stop(void)
 {
-    if (stream)
-        sqlite3_blob_close(stream);
-    stream = NULL;
-    offset = 0;
+    recording_close();
+    speech = IDLE;
     if (channel >= 0) {
         int rc = sceAudioChRelease(channel);
         if (rc < 0)
@@ -137,12 +136,12 @@ void audio_play(int id)
 {
     if (!id || !reserve(SAMPLES, PSP_AUDIO_FORMAT_STEREO))
         return;
-    int rc = sqlite3_blob_open(app.store.db, "main", "media", "data", id, 0, &stream);
-    if (rc != SQLITE_OK || !sqlite3_blob_bytes(stream) || sqlite3_blob_bytes(stream) % 2) {
-        message(LOG_ONLY_WARNING, "[Audio] Invalid PCM clip");
+    if (!recording_open(app.store.db, id)) {
+        message(LOG_ONLY_WARNING, "[Audio] Invalid card audio");
         audio_stop();
         return;
     }
+    speech = STARTING;
     message(0, "[Audio] Playing card");
     audio_update();
 }
@@ -150,7 +149,7 @@ void audio_play(int id)
 void audio_effect(enum Sound sound)
 {
     // Navigation must never interrupt speech or its final queued block.
-    if (stream || !app.sfx || (unsigned)sound >= SOUND_COUNT || !lengths[sound])
+    if (speech != IDLE || !app.sfx || (unsigned)sound >= SOUND_COUNT || !lengths[sound])
         return;
     // The first card may take longer to draw than one streaming block.
     // Submit the complete resident clip before the main loop starts drawing.
@@ -162,15 +161,15 @@ int audio_update(void)
 {
     if (channel < 0)
         return 0;
-    int length = stream ? sqlite3_blob_bytes(stream) : 0;
-    if (!stream || offset) {
-        int rest = sceAudioGetChannelRestLen(channel);
+    int rest = 0;
+    if (speech != STARTING) {
+        rest = sceAudioGetChannelRestLen(channel);
         if (rest < 0) {
             warning("Channel status failed", rest);
             audio_stop();
             return 0;
         }
-        if (offset >= length) {
+        if (speech == IDLE || speech == DRAINING) {
             if (!rest)
                 audio_stop();
             return channel >= 0;
@@ -180,24 +179,21 @@ int audio_update(void)
     }
 
     short *out = pcm[buffer];
-    int bytes = length - offset;
-    if (bytes > 2 * SAMPLES)
-        bytes = 2 * SAMPLES;
-    int rc = sqlite3_blob_read(stream, out, bytes, offset);
-    if (rc != SQLITE_OK) {
-        warning("Read failed", rc);
+    int frames = recording_read(out, SAMPLES);
+    if (frames < 0) {
+        message(LOG_ONLY_WARNING, "[Audio] Card audio read failed");
         audio_stop();
         return 0;
     }
-    memset(out + bytes / 2, 0, 2 * SAMPLES - bytes);
-    // Expand mono in place, from the end, without another streaming buffer.
-    for (int i = SAMPLES - 1; i >= 0; --i) {
-        short value = out[i];
-        out[2 * i] = out[2 * i + 1] = value;
+    speech = frames < SAMPLES ? DRAINING : PLAYING;
+    if (!frames) {
+        if (!rest)
+            audio_stop();
+        return channel >= 0;
     }
+    memset(out + frames * 2, 0, (SAMPLES - frames) * 2 * sizeof(short));
     if (!submit(out, sizeof(pcm[0])))
         return 0;
-    offset += bytes;
     buffer ^= 1;
     return 1;
 }

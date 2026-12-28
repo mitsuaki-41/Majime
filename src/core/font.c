@@ -29,14 +29,16 @@ int font_flags_n(const char *text, size_t size)
     const char *end = text + size;
     // Prefer the smallest set covering this string. Shared Han alone uses JP.
     unsigned combinations = 0;
-    int required = 0, prefer_tc = 0, complex = 0;
+    int required = 0, prefer_tc = 0, fixed = 0;
     while (text < end && *text) {
         unsigned c = font_next(&text);
-        if ((c >= 0x0590 && c <= 0x05ff) || (c >= 0xfb1d && c <= 0xfb4f)) complex |= FONT_HEBREW;
-        if ((c >= 0x0900 && c <= 0x097f) || (c >= 0xa8e0 && c <= 0xa8ff)) complex |= FONT_HINDI;
+        if ((c >= 0x0590 && c <= 0x05ff) || (c >= 0xfb1d && c <= 0xfb4f)) fixed |= FONT_HEBREW;
+        if ((c >= 0x0900 && c <= 0x097f) || (c >= 0xa8e0 && c <= 0xa8ff)) fixed |= FONT_HINDI;
         if ((c >= 0x0600 && c <= 0x08ff) || (c >= 0xfb50 && c <= 0xfdff) ||
-            (c >= 0xfe70 && c <= 0xfeff)) complex |= FONT_ARABIC;
-        unsigned mask = font_coverage[c];
+            (c >= 0xfe70 && c <= 0xfeff)) fixed |= FONT_ARABIC;
+        // Extra glyphs never overlap Plex. Only CJK faces are interchangeable.
+        fixed |= font_coverage[c] & FONT_EXTRA;
+        unsigned mask = font_coverage[c] & FONT_CJK;
         if (!mask)
             continue;
         if ((c >= 0x3040 && c <= 0x30ff) && (mask & FONT_JP))
@@ -49,11 +51,11 @@ int font_flags_n(const char *text, size_t size)
         combinations |= 1u << mask;
     }
     if (!combinations)
-        return complex;
+        return fixed;
     // Each set bit is a distinct group of interchangeable faces. There are
     // only 15 possible groups, even for a very long card.
-    int best = FONT_JP | FONT_KR | FONT_SC | FONT_TC;
-    for (int flags = required; flags < 16; ++flags) {
+    int best = FONT_CJK;
+    for (int flags = required; flags <= FONT_CJK; ++flags) {
         if ((flags & required) != required)
             continue;
         unsigned groups = combinations;
@@ -70,7 +72,7 @@ int font_flags_n(const char *text, size_t size)
                 best = flags;
         }
     }
-    return best | complex;
+    return best | fixed;
 }
 
 int font_flags(const char *text)

@@ -81,9 +81,9 @@ sfx-files:
 sfx-preview:
 	$(PYTHON) tools/sfx.py --preview build/sfx
 
-build/test_audio: tests/test_audio.c src/psp/audio.c src/psp/app.h $(wildcard src/core/*.h tests/host/*.h)
+build/test_audio: tests/test_audio.c src/psp/audio.c src/core/recording.c $(wildcard vendor/minimp3/*.h) src/psp/app.h $(wildcard src/core/*.h tests/host/*.h)
 	@mkdir -p build
-	$(CC) -std=c11 -Wall -Wextra -Werror -Itests/host -Isrc/core -Isrc/psp $(SQLITE_CFLAGS) tests/test_audio.c src/psp/audio.c $(SQLITE_LIBS) -lm -o $@
+	$(CC) -std=c11 -Wall -Wextra -Werror -Itests/host -Isrc/core -Isrc/psp $(SQLITE_CFLAGS) -Ivendor/minimp3 tests/test_audio.c src/psp/audio.c src/core/recording.c $(SQLITE_LIBS) -lm -o $@
 
 # Host verification of the same shaping code used on PSP.
 TEXT_CFLAGS ?= $(shell pkg-config --cflags harfbuzz freetype2)

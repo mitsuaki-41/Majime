@@ -184,6 +184,9 @@ int sceIoDread(int fd, SceIoDirent *item)
 static void test_font_selection(void)
 {
     assert(!font_flags("English café Ελληνικά Русский"));
+    assert(font_flags("ɝ ℝ ☑") == FONT_EXTRA);
+    assert(font_flags("あ 한 语 ⟹") == (FONT_JP | FONT_KR | FONT_SC | FONT_EXTRA));
+    assert(font_flags("ℤ א ह ب") == (FONT_EXTRA | FONT_COMPLEX));
     assert(font_flags("日本語") == FONT_JP);
     assert(font_flags("あいう カタカナ") == FONT_JP);
     assert(font_flags("한국어。") == FONT_KR);
@@ -249,7 +252,7 @@ static void test_deck_list(void)
         "INSERT INTO tree VALUES(1,3);INSERT INTO tree VALUES(1,4);"
         "INSERT INTO tree VALUES(3,4);INSERT INTO tree VALUES(1,5);"
         "INSERT INTO tree VALUES(1,6);"
-        "INSERT INTO cards(front,back) VALUES('Nested','한국어 简体中文');"
+        "INSERT INTO cards(front,back) VALUES('Nested','한국어 简体中文 worker‟s ‟quoted”');"
         "INSERT INTO card_state(id,deck) VALUES(last_insert_rowid(),4)",
         NULL, NULL, NULL) == SQLITE_OK);
     sqlite3_close(db);
@@ -296,6 +299,7 @@ static void test_deck_list(void)
     int before_study = sounds;
     input(PSP_CTRL_CIRCLE);
     assert(app.scene == STUDY && !strcmp(app.card.face[0], "Nested"));
+    assert(!strcmp(app.card.face[1], "한국어 简体中文 worker‟s ‟quoted”"));
     assert(sounds == before_study + 1 && last_sound == OPEN);
     assert(active_fonts == (FONT_KR | FONT_SC));
     suspend_app();

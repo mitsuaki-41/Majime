@@ -99,7 +99,7 @@ The limit is 32 sets including Pixel, Arcade, Glyphtone, and Chemical. Folder na
 
 ## Troubleshooting
 
-- **Characters appear as □.** Copy the entire `font/` folder from the PSP release next to `EBOOT.PBP`. Japanese, Korean, Chinese, Hebrew, Hindi, and Arabic need no language setting. Some ideographs and emoji fall outside the fonts' coverage.
-- **No card audio.** Press △ to play it. Playback is manual. If the answer has no audio, Majime uses the question's audio.
+- **Characters appear as □.** Copy the entire `font/` folder from the PSP release next to `EBOOT.PBP`. Japanese, Korean, Chinese, Hebrew, Hindi, and Arabic need no language setting. `font/extra.mjf` adds symbols such as ɝ, ℝ, ⟹, and ☑ to card text. Some ideographs and emoji fall outside the fonts' coverage.
+- **No card audio.** Press △ to play it. Playback is manual. Majime v0.1.64 and later can play MP3 and PCM clips in the order they appear on the card. If the answer has no audio, Majime uses the question's audio.
 - **Settings or assets have no effect.** Turn on Debug mode, restart, and press SELECT. Check `[Theme]`, `[SFX]`, `[Audio]`, and `[Font]`. Scroll one line with ↑↓ or 11 lines with ←→. Majime resets `log.txt` when you enable debugging and when you start with debugging enabled.
 - **Save error or power loss.** Check free space. Back up all of `db/`, including files such as `.db-answers` and `.db-wal`, then restart with the files in their original locations. If recovery fails, keep the files intact and check the log.

@@ -33,7 +33,7 @@ class PackageTests(unittest.TestCase):
 
     def test_graphics_assets(self):
         with ZipFile(f"build/Majime-v{VERSION}.zip") as archive:
-            for name in ("jp", "kr", "sc", "tc"):
+            for name in ("jp", "kr", "sc", "tc", "extra"):
                 data = archive.read(APP + f"font/{name}.mjf")
                 self.assertEqual(data[:4], b"MJF3")
                 self.assertEqual(data, Path("assets/font", name + ".mjf").read_bytes())
@@ -77,7 +77,7 @@ class PackageTests(unittest.TestCase):
                 self.assertCountEqual(actual, expected)
                 media = dict(db.execute("SELECT kind,count(*) FROM media GROUP BY kind"))
                 self.assertEqual(media["rgba4444"], len(images))
-                self.assertGreater(media["math8"], 0)
+                self.assertEqual(media["math8"], 26)
             finally:
                 db.close()
 
@@ -107,6 +107,8 @@ class PackageTests(unittest.TestCase):
             for path in Path("assets/font/licenses").iterdir():
                 if path.is_file() and not path.name.startswith("."):
                     self.assertEqual(archive.read(NOTICES + path.name), path.read_bytes())
+            self.assertEqual(archive.read(NOTICES + "minimp3-LICENSE"),
+                             Path("vendor/minimp3/LICENSE").read_bytes())
             self.assertIn(b"Reserved Font Name", archive.read(NOTICES + "OFL.txt"))
             self.assertIn(b"GNU LESSER", archive.read(NOTICES + "pthread-embedded-COPYING.LIB"))
             self.assertIn(b"binary form", archive.read(NOTICES + "PSPSDK-LICENSE"))

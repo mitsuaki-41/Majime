@@ -13,13 +13,14 @@ VERSION = Path("VERSION").read_text().strip()
 
 def psp_notices():
     names = (
-        "Credits.txt", "OFL.txt", "PSPSDK-LICENSE", "newlib-COPYING.NEWLIB",
+        "Credits.txt", "OFL.txt", "STIX-OFL.txt", "PSPSDK-LICENSE", "newlib-COPYING.NEWLIB",
         "Unicode-LICENSE", "freetype2-FTL.TXT", "freetype2-extra.txt",
         "harfbuzz-COPYING", "harfbuzz-ms-use-COPYING", "libpng-LICENSE",
         "bzip2-COPYING", "zlib-README", "pthread-embedded-COPYING.LIB",
         "pthread-embedded-COPYING.vita",
     )
     notices = {name: Path("assets/font/licenses") / name for name in names}
+    notices["minimp3-LICENSE"] = Path("vendor/minimp3/LICENSE")
     for name in ("LICENSE", "NOTICE"):
         notices["SheenBidi-" + name] = Path("vendor/sheenbidi") / name
     for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
@@ -44,7 +45,7 @@ def package_psp(sample):
                 "See font/licenses/pthread-embedded-COPYING.LIB for the license.\n"
                 "See font/licenses/THIRD_PARTY_NOTICES.md for credits and relinking instructions.\n"
             ))
-            for name in ("jp.mjf", "kr.mjf", "sc.mjf", "tc.mjf",
+            for name in ("jp.mjf", "kr.mjf", "sc.mjf", "tc.mjf", "extra.mjf",
                          "IBMPlexSansHebrew-Medium.ttf", "IBMPlexSansDevanagari-Medium.ttf",
                          "IBMPlexSansArabic-Medium.ttf"):
                 archive.write(Path("assets/font") / name, root + "font/" + name)

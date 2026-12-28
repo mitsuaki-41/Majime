@@ -1,4 +1,4 @@
-"""Build the Majime 13px raster fonts from IBM Plex Sans Medium static TTFs."""
+"""Build Majime raster fonts from IBM Plex Sans Medium and STIX Two Math."""
 import argparse
 from pathlib import Path
 import struct
@@ -9,6 +9,7 @@ from PIL import Image, ImageFont
 # Bit order must match font.h. The base face is always present.
 FACES = ("", "JP", "KR", "SC", "TC")
 SIZE = 13
+EXTRA = "ɝɫʧʤʱ‛⁺⁻⁼⁽⁾₊₋₌₍₎ℝℤℕℚℂ⋅⟨⟩⟶⟵⟷⟹⟺☐☑☒"
 
 
 def charset(path):
@@ -18,6 +19,21 @@ def charset(path):
         for cp in range(int(ends[0], 16), min(0xffff, int(ends[-1], 16)) + 1):
             if cp >= 32 and not 0xe000 <= cp <= 0xf8ff:
                 yield cp
+
+
+def reversed_double_quote():
+    # Hand-drawn U+201F at 13 px. Each stroke tapers to the lower right.
+    # Keep the same top row and advance as Plex's other double quotes.
+    stroke = (
+        (216, 168,   0),
+        (248, 176,   0),
+        ( 76, 220,   0),
+        (  0,  96, 168),
+    )
+    tile = bytearray(256)
+    for y, row in enumerate(stroke, start=2):
+        tile[16 * y:16 * y + 6] = bytes(row) * 2
+    return struct.pack("<HBb", 0x201F, 7, 1), tile
 
 
 def glyph(font, cp):
@@ -32,7 +48,7 @@ def glyph(font, cp):
         bearing = x + left
         width, height = right - left, bottom - top
         # A few composite units and multiple-em dashes exceed one tile.
-        # Fit those horizontally at generation time, retaining the 13px height.
+        # Fit those horizontally at generation time, retaining the original height.
         if width > 16:
             ink = Image.frombytes("L", mask.size, bytes(mask)).crop(box)
             mask = ink.resize((16, height), Image.Resampling.LANCZOS)
@@ -54,11 +70,18 @@ def build(source, output):
     base = set()
     jp = ImageFont.truetype(source / "IBMPlexSansJP-Medium.ttf", SIZE,
                             layout_engine=ImageFont.Layout.BASIC)
-    for i, tag in enumerate(FACES):
-        path = source / f"IBMPlexSans{tag}-Medium.ttf"
+    for i, tag in enumerate((*FACES, "extra")):
+        if tag == "extra":
+            path = source / "STIXTwoMath-Regular.ttf"
+            codes = set(map(ord, EXTRA))
+            if not codes.issubset(charset(path)) or any(cp in base or coverage[cp] for cp in codes):
+                raise ValueError("Extra glyphs must exist in STIX and be absent from Plex")
+        else:
+            path = source / f"IBMPlexSans{tag}-Medium.ttf"
+            codes = set(charset(path)) - base
         font = ImageFont.truetype(path, SIZE, layout_engine=ImageFont.Layout.BASIC)
-        codes = set(charset(path)) - base
         if not i:
+            codes.add(0x201F)
             base = codes
             codes.add(0)  # Missing glyph, always available even without language packs.
         flag = (1 << i) >> 1
@@ -68,6 +91,8 @@ def build(source, output):
             if cp == 0:
                 entry, tile = glyph(jp, ord("□"))
                 entry = bytes(2) + entry[2:]
+            elif cp == 0x201F:
+                entry, tile = reversed_double_quote()
             else:
                 entry, tile = glyph(font, cp)
             metrics.extend(entry)

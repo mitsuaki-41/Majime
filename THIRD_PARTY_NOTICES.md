@@ -35,6 +35,8 @@ The PSP ZIP places the following documents in `font/licenses/`. In the source tr
 
 | Component | Terms and included documents |
 |---|---|
+| [minimp3](https://github.com/lieff/minimp3/tree/928adbca79502dbeb4cd6dc8194c31c36228e221) | CC0 1.0, `minimp3-LICENSE`. The original headers are in `vendor/minimp3/`. |
+| [STIX Two Math](https://github.com/google/fonts/tree/main/ofl/stixtwomath) | SIL OFL 1.1, `STIX-OFL.txt` |
 | [IBM Plex](https://github.com/IBM/plex/tree/ba3013d72a8419a22c758cc51c44e04ac7ea565b/packages) | SIL OFL 1.1, `OFL.txt` and `Credits.txt` |
 | [FreeType 2.11.0](https://github.com/freetype/freetype/tree/VER-2-11-0) | Distributed under the FreeType License, `freetype2-FTL.TXT`. See `freetype2-extra.txt` for BDF, PCF, hashing, and gzip notices. |
 | [HarfBuzz 8.5.0](https://github.com/harfbuzz/harfbuzz/tree/8.5.0) | Old MIT, `harfbuzz-COPYING`. Microsoft's USE data is covered by `harfbuzz-ms-use-COPYING`. |
@@ -44,6 +46,8 @@ The PSP ZIP places the following documents in `font/licenses/`. In the source tr
 | [PSPSDK](https://github.com/pspdev/pspsdk/tree/6958d673dc3f52e90c52e8f45ab079ec2941a04a), newlib | `PSPSDK-LICENSE`, `newlib-COPYING.NEWLIB`. The original newlib document includes terms for other platforms. |
 | GCC runtime | GPLv3 with the [GCC Runtime Library Exception 3.1](https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html) |
 | [SQLite](https://www.sqlite.org/copyright.html) | Public domain |
+
+`extra.mjf` contains 32 rasterized glyphs from STIX Two Math 2.12. The converted font remains under the SIL OFL 1.1.
 
 Majime's bitmap fonts (base, jp, kr, sc, tc) are conversions of IBM Plex Sans and its regional variants. The OFL continues to cover the converted fonts, including the embedded font, and their coverage data. Plex is a Reserved Font Name of the original authors. The Hebrew, Devanagari, and Arabic TTF files are unmodified originals.
 

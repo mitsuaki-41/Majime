@@ -1,4 +1,5 @@
 #include "app.h"
+#include "recording.h"
 #include <pspaudio.h>
 #include <pspkernel.h>
 #include <assert.h>
@@ -135,14 +136,64 @@ static void check_external(const char *folder)
     warnings = 0;
 }
 
+static void check_recordings(sqlite3 *db)
+{
+    // Silent MPEG-2 Layer III frames, 48 kbps, mono, 24 kHz. The larger
+    // clip exceeds the input buffer and exercises the SQLite callbacks.
+    static unsigned char data[144 * 1100];
+    for (size_t i = 0; i < sizeof(data); i += 144)
+        memcpy(data + i, "\xff\xf3\x64\xc4", 4);
+    sqlite3_stmt *insert;
+    assert(sqlite3_prepare_v2(db, "INSERT INTO media VALUES(?,'mp3',?)", -1, &insert, NULL) == SQLITE_OK);
+    for (int id = 3; id <= 4; ++id) {
+        sqlite3_bind_int(insert, 1, id);
+        sqlite3_bind_blob(insert, 2, data, id == 3 ? 144 * 5 : (int)sizeof(data), SQLITE_STATIC);
+        assert(sqlite3_step(insert) == SQLITE_DONE);
+        sqlite3_reset(insert);
+    }
+    sqlite3_finalize(insert);
+    assert(sqlite3_exec(db,
+        "INSERT INTO media VALUES(5,'pcm',x'e80318fc');"
+        "INSERT INTO media VALUES(6,'audio_list',x'050000000300000005000000');"
+        "INSERT INTO media VALUES(7,'mp3',zeroblob(12));"
+        "INSERT INTO media VALUES(8,'audio_list',x'08000000');"
+        "INSERT INTO media VALUES(9,'audio_list',x'0102');"
+        "INSERT INTO media VALUES(10,'audio_list',x'0500000063000000');",
+        NULL, NULL, NULL) == SQLITE_OK);
+    assert(recording_open(db, 6));
+    assert(recording_read(output, 6000) == 5296);
+    for (int i = 0; i < 5296; ++i) {
+        short expected = (i == 0 || i == 5294) ? 1000 : (i == 1 || i == 5295) ? -1000 : 0;
+        assert(output[2*i] == expected && output[2*i+1] == expected);
+    }
+    recording_close();
+    assert(recording_open(db, 4));
+    int n, total = 0;
+    while ((n = recording_read(output, 2048)) > 0)
+        total += n;
+    assert(!n && total == 1100 * 576 * 441 / 240);
+    recording_close();
+    for (int id = 7; id <= 9; ++id)
+        assert(!recording_open(db, id));
+    assert(recording_open(db, 10) && recording_read(output, 8) == -1);
+    recording_close();
+
+    audio_play(6);
+    assert(reserved && output[0] == 1000);
+    audio_play(3);
+    assert(reserved && output[0] == 0);
+    audio_stop();
+    assert(!reserved);
+}
+
 int main(int argc, char **argv)
 {
     sqlite3 *db;
     assert(sqlite3_open(":memory:", &db) == SQLITE_OK);
     app.store.db = db;
-    assert(sqlite3_exec(db, "CREATE TABLE media(id INTEGER PRIMARY KEY,data BLOB);"
-                        "INSERT INTO media VALUES(1,zeroblob(4098));"
-                        "INSERT INTO media VALUES(2,zeroblob(1))", NULL, NULL, NULL) == SQLITE_OK);
+    assert(sqlite3_exec(db, "CREATE TABLE media(id INTEGER PRIMARY KEY,kind TEXT,data BLOB);"
+                        "INSERT INTO media VALUES(1,'pcm',zeroblob(4098));"
+                        "INSERT INTO media VALUES(2,'pcm',zeroblob(1))", NULL, NULL, NULL) == SQLITE_OK);
     sqlite3_blob *blob;
     assert(sqlite3_blob_open(db, "main", "media", "data", 1, 1, &blob) == SQLITE_OK);
     short pcm[2049];
@@ -185,6 +236,7 @@ int main(int argc, char **argv)
     assert(reserved && output[0] == pcm[0]);
     audio_play(1);
     audio_stop();
+    check_recordings(db);
     assert(!reserved && sqlite3_close(db) == SQLITE_OK);
     return 0;
 }

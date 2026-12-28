@@ -1,7 +1,7 @@
 TARGET = Majime
-OBJS = main.o ui.o picture.o bitmap.o font.o font_data.o app.o catalog.o theme.o sfx.o deck_list.o diagnostics.o audio.o storage.o store.o answers.o fsrs.o pause.o wrap.o shaping.o SheenBidi.o
+OBJS = main.o ui.o picture.o bitmap.o font.o font_data.o app.o catalog.o theme.o sfx.o deck_list.o diagnostics.o audio.o recording.o storage.o store.o answers.o fsrs.o pause.o wrap.o shaping.o SheenBidi.o
 VPATH = ../src/psp:../src/core
-INCDIR = ../src/core $(PSPDEV)/psp/include/harfbuzz $(PSPDEV)/psp/include/freetype2 ../vendor/sheenbidi/Headers ../vendor/sheenbidi/Source
+INCDIR = ../src/core ../vendor/minimp3 $(PSPDEV)/psp/include/harfbuzz $(PSPDEV)/psp/include/freetype2 ../vendor/sheenbidi/Headers ../vendor/sheenbidi/Source
 CFLAGS = -std=gnu11 -O2 -Wall -Wextra -MMD -MP
 LIBS = -lpspgu -lpsppower -lpsprtc -lpspaudio -lsqlite3 -lharfbuzz -lfreetype -lpng -lz -lbz2 -lstdc++ -lm
 # Measure SQLite's native xWrite and record the heap reservation at startup.

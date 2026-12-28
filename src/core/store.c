@@ -100,7 +100,7 @@ int store_open(Store *s, const char *path)
     }
     int version = sqlite3_column_int(q, 0);
     sqlite3_finalize(q);
-    if (version != 1 && version != 2) {
+    if (version != 1 && version != 2 && version != 3) {
         snprintf(s->error, sizeof(s->error), "unsupported DB version %d", version);
         goto fail;
     }
